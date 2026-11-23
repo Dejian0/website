@@ -90,6 +90,12 @@ export const links = [
 export const site = {
   note: 'The robot is a small four-legged walker I built for this site. A planner picks its route over the words, and the lines above it part to let it through. Its trotting gait chooses where each foot lands, and inverse kinematics bends each leg to reach it. Click it, then click anywhere to send it there, or drag it to give it a push.',
   source: { label: 'Source on GitHub', href: 'https://github.com/Dejian0/website' },
-  // the ETH Zurich webring (members list: github.com/xyquadrat/polyring)
-  ring: { note: 'This site is part of Polyring, a webring for current and past members of ETH Zurich.', label: 'Polyring webring', href: 'https://polyring.ch' },
+  // the ETH Zurich webring (members list: github.com/xyquadrat/polyring); the page links to the
+  // sites before and after this one from the list the ring publishes (src/page/ring.ts)
+  ring: {
+    note: 'This site is part of Polyring, a webring for current and past members of ETH Zurich.',
+    label: 'Polyring webring',
+    href: 'https://polyring.ch',
+    members: 'https://polyring.ch/data/members.json',
+  },
 }

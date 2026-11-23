@@ -2,12 +2,14 @@ import '@fontsource/inter-tight/400.css'
 import '@fontsource/inter-tight/600.css'
 import './style.css'
 import { HERO_SCALE, HERO_STROKE, heroOrigin } from './build/hero-svg.ts'
+import { SITE_URL } from './build/seo.ts'
 import { installDebug } from './debug.ts'
 import { listen } from './interaction/input.ts'
 import { Session } from './interaction/session.ts'
 import { dip, MIDPOINT } from './interaction/still.ts'
 import type { RouteChecks } from './interaction/trip.ts'
 import { revealEmail } from './page/email.ts'
+import { revealRing } from './page/ring.ts'
 import { Hairlines } from './page/hairlines.ts'
 import { FLOW_FONTS, PageTerrain, sectionOf } from './page/terrain-wiring.ts'
 import { robotFaces, standingPose, type RobotPose } from './robot/model.ts'
@@ -24,6 +26,10 @@ const STROKE = 1.1 // px; the hero uses HERO_STROKE
 
 // first: the email link joins the links before anything measures them, painted text or not
 revealEmail()
+// the Polyring arrows, from the ring's member list: on the built site only, so the dev server (and
+// the tests run on it) never call the ring. They sit below the last walkable line, so their late
+// arrival changes nothing the robot stands on or near.
+if (import.meta.env.PROD) void revealRing(SITE_URL)
 
 const sources = [...document.querySelectorAll<HTMLElement>('[data-flow]')]
 const page = new PageTerrain(sources)

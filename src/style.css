@@ -265,6 +265,10 @@ p[data-flow], p[data-flow] + .flow-paint {
 .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .links a { color: var(--ink); font-size: 16px; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .links a:hover { border-bottom-color: var(--sub); }
+/* Polyring's link between its ← and →, which src/page/ring.ts fills in and shows */
+.links .ring { display: flex; gap: 12px; }
+.links .ring-arrow { border-bottom-color: transparent; }
+.links .ring-arrow:hover { border-bottom-color: var(--sub); }
 
 /* The live robot: a page-level layer at the document origin; RobotSvg moves its SVG. */
 #robot-layer {

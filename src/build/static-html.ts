@@ -35,6 +35,10 @@ function renderRow(list: string, i: number, pieces: [piece: string, text: string
 const renderLinks = (links: { label: string; href: string }[]) =>
   links.map((l) => `<li><a href="${e(l.href)}">${e(l.label)}</a></li>`).join('\n    ')
 
+/** The Polyring link between its ← and →, hidden until the page fills them in (src/page/ring.ts). */
+const renderRing = (r: (typeof Content.site)['ring']) =>
+  `<li class="ring" data-members="${e(r.members)}"><a class="ring-arrow" data-ring="prev" hidden>←</a><a href="${e(r.href)}">${e(r.label)}</a><a class="ring-arrow" data-ring="next" hidden>→</a></li>`
+
 /** Returns the inner HTML of <main>. */
 export function renderStaticContent(c: typeof Content): string {
   const bio = c.bio.map((p, i) => `<p data-flow="bio-${i}">${e(p)}</p>`).join('\n    ')
@@ -97,7 +101,8 @@ export function renderStaticContent(c: typeof Content): string {
   <p class="note" data-flow="site-0">${e(c.site.note)}</p>
   <p class="note" data-flow="site-1">${e(c.site.ring.note)}</p>
   <ul class="links">
-    ${renderLinks([c.site.source, c.site.ring])}
+    ${renderLinks([c.site.source])}
+    ${renderRing(c.site.ring)}
   </ul>
 </section>`
 }

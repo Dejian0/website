@@ -36,6 +36,13 @@ test('This site has the Polyring line as its own walkable note, and links to the
   ])
 })
 
+test('the Polyring link sits between hidden ← and → links, for the page to fill in from the ring\'s member list', () => {
+  const html = renderStaticContent(c)
+  expect(html).toContain(
+    '<li class="ring" data-members="https://polyring.ch/data/members.json"><a class="ring-arrow" data-ring="prev" hidden>←</a><a href="https://polyring.ch">Polyring webring</a><a class="ring-arrow" data-ring="next" hidden>→</a></li>',
+  )
+})
+
 test('an Honors row without a date has no dates piece', () => {
   const html = renderStaticContent({ ...c, honors: [{ org: 'A', detail: 'B' }, { org: 'C', detail: 'D', dates: '2024' }] })
   expect(html).toContain('<li class="edu-item"><span class="org" data-flow="honors-0-org">A</span><span class="detail" data-flow="honors-0-detail">B</span></li>')
