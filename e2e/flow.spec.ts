@@ -237,10 +237,10 @@ function shiftFromStatic(page: Page) {
 }
 
 // a painted layer for each bio paragraph and Work blurb, each Education row's three or four pieces, each
-// Honors row's two or three, each Volunteering row's three, each Skills row, and the notes in Contact and This site
+// Honors row's two or three, each Volunteering row's three, each Skills row, and the notes in Contact and This site (two)
 const EDU_PIECES = c.education.reduce((n, e) => n + (e.courses ? 4 : 3), 0)
 const HONOR_PIECES = c.honors.reduce((n, h) => n + (h.dates ? 3 : 2), 0)
-const FLOWS = c.bio.length + c.work.length + EDU_PIECES + HONOR_PIECES + 3 * c.volunteering.length + c.skills.length + 2
+const FLOWS = c.bio.length + c.work.length + EDU_PIECES + HONOR_PIECES + 3 * c.volunteering.length + c.skills.length + 3
 const FIXED_ANCHORS = c.work.length + 7 + c.education.length + c.honors.length + c.volunteering.length + c.skills.length // shiftFromStatic's: entries, headings, rows
 
 test('activation does not shift content', async ({ page }) => {

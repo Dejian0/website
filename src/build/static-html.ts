@@ -95,8 +95,9 @@ export function renderStaticContent(c: typeof Content): string {
 <section id="site" class="sec">
   <h2>This site</h2>
   <p class="note" data-flow="site-0">${e(c.site.note)}</p>
+  <p class="note" data-flow="site-1">${e(c.site.ring.note)}</p>
   <ul class="links">
-    ${renderLinks([c.site.source])}
+    ${renderLinks([c.site.source, c.site.ring])}
   </ul>
 </section>`
 }

@@ -26,6 +26,16 @@ test('contains every content string', () => {
   expect(html.match(/data-flow="bio-\d"/g)).toHaveLength(c.bio.length)
 })
 
+test('This site has the Polyring line as its own walkable note, and links to the ring after the source', () => {
+  const html = renderStaticContent(c)
+  expect(html).toContain('<p class="note" data-flow="site-1">This site is part of Polyring, a webring for current and past members of ETH Zurich.</p>')
+  const site = html.slice(html.indexOf('<section id="site"'))
+  expect(site.match(/<a href="[^"]*">[^<]*<\/a>/g)).toEqual([
+    '<a href="https://github.com/Dejian0/website">Source on GitHub</a>',
+    '<a href="https://polyring.ch">Polyring webring</a>',
+  ])
+})
+
 test('an Honors row without a date has no dates piece', () => {
   const html = renderStaticContent({ ...c, honors: [{ org: 'A', detail: 'B' }, { org: 'C', detail: 'D', dates: '2024' }] })
   expect(html).toContain('<li class="edu-item"><span class="org" data-flow="honors-0-org">A</span><span class="detail" data-flow="honors-0-detail">B</span></li>')

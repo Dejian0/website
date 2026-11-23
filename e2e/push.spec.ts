@@ -461,7 +461,7 @@ test.describe('at 390px wide', () => {
       }
     })
     await standing(page)
-    // on the lowest place it can stand (the last line of This site's note), near the bottom of the
+    // on the lowest place it can stand (the last line of This site's Polyring note), near the bottom of the
     // long phone-width page, flung up
     const from = await page.evaluate(() => {
       const site = (window as unknown as { __site: Site }).__site
@@ -471,7 +471,7 @@ test.describe('at 390px wide', () => {
       for (let i = 0; i < 9; i++) site.advance(1 / 60)
       return s.flow
     })
-    expect(from).toBe('site-0')
+    expect(from).toBe('site-1')
     const before = await robot(page)
     expect(before.push?.phase).toBe('flying')
     await page.setViewportSize({ width: 1440, height: 900 })

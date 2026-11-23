@@ -26,5 +26,6 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#contact .links li').first()).toBeHidden()
     await expect(page.getByText(c.contact)).toBeVisible()
     await expect(page.getByRole('link', { name: c.site.source.label })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Polyring webring' })).toHaveAttribute('href', 'https://polyring.ch')
   })
 })

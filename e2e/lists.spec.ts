@@ -22,7 +22,7 @@ const EDU_FLOWS = c.education.flatMap((e, i) => ['school', 'detail', 'dates', ..
 const HONOR_FLOWS = c.honors.flatMap((h, i) => ['org', 'detail', ...(h.dates ? ['dates'] : [])].map((p) => `honors-${i}-${p}`))
 const VOLUNTEER_FLOWS = c.volunteering.flatMap((_, i) => ['org', 'detail', 'dates'].map((p) => `volunteering-${i}-${p}`))
 const SKILL_FLOWS = c.skills.map((_, i) => `focus-${i}`)
-const NOTE_FLOWS = ['contact-0', 'site-0']
+const NOTE_FLOWS = ['contact-0', 'site-0', 'site-1']
 const FLOWS = [...EDU_FLOWS, ...HONOR_FLOWS, ...VOLUNTEER_FLOWS, ...SKILL_FLOWS, ...NOTE_FLOWS]
 /** The section a flow is in, by its id, as terrain-wiring.ts's sectionOf() (which needs a window to import). */
 const sectionOf = (flow: string) => (flow.startsWith('rule-') ? flow.slice('rule-'.length) : flow.split('-')[0]!)
@@ -187,7 +187,7 @@ for (const width of [1440, 390]) {
 
     test('from the start of the bio, a click sends it to each Honors and Volunteering row, the Contact note and This site', async ({ page }) => {
       await walking(page)
-      const targets = [...c.honors.map((_, i) => `honors-${i}-`), ...c.volunteering.map((_, i) => `volunteering-${i}-`), 'contact-0', 'site-0']
+      const targets = [...c.honors.map((_, i) => `honors-${i}-`), ...c.volunteering.map((_, i) => `volunteering-${i}-`), 'contact-0', 'site-0', 'site-1']
       const r = await page.evaluate((targets) => {
         const site = (window as unknown as { __site: Site }).__site
         return targets.map((target) => {

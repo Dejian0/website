@@ -461,7 +461,7 @@ test.describe('keyboard and screen readers', () => {
   test('screen reader text', async ({ page }) => {
     await booted(page)
     const lists = [...education.flatMap((e) => [e.school, e.detail, e.dates, ...(e.courses ? [e.courses] : [])]), ...honors.flatMap((h) => [h.org, h.detail, ...(h.dates ? [h.dates] : [])]), ...volunteering.flatMap((v) => [v.org, v.detail, v.dates]), ...skills]
-    const notes = [contact, site.note]
+    const notes = [contact, site.note, site.ring.note]
     const texts = [...bio, ...work.map((w) => w.blurb), ...lists, ...notes]
     const counts = await page.evaluate((texts) => {
       const norm = (s: string | null) => (s ?? '').replace(/\s+/g, ' ').trim()
