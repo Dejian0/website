@@ -207,8 +207,8 @@ test('part never overlaps the gap and never splits a word', async ({ page }) => 
   expect(r.moved).toBeGreaterThan(r.steps / 2)
   // a hyphenated word is one span; only at a line end may it break after its hyphen, as static
   // text does (a break inside a line is caught above as "not a whole word")
-  const w = r.words['work-0']!
-  expect(w.includes('tendon-driven') || w[w.indexOf('tendon-') + 1] === 'driven').toBe(true)
+  const w = r.words['bio-1']!
+  expect(w.includes('four-legged') || w[w.indexOf('four-') + 1] === 'legged').toBe(true)
 })
 
 test('no overflow', async ({ page }) => {

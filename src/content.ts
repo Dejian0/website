@@ -9,7 +9,7 @@ export const person = {
 
 export const bio = [
   "I study mechanical engineering at ETH Zurich and am spending the fall of 2026 at MIT as an exchange student. I work on how robots learn to move and to touch.",
-  "At MIT CSAIL's Distributed Robotics Lab I am building a sensorized digital twin of a tendon-driven soft arm, and training policies that grasp unknown objects and reach through clutter using contact along the whole arm. Earlier in 2026 I worked on legged locomotion at ETH's Robotic Systems Lab, training ANYmal-D, a four-legged robot, to traverse complex obstacles in massively parallel simulation.",
+  "At MIT CSAIL's Distributed Robotics Lab I am researching simulation and reinforcement learning for soft robotic manipulation. Earlier in 2026 I worked on legged locomotion at ETH's Robotic Systems Lab, training ANYmal-D, a four-legged robot, to traverse complex obstacles in massively parallel simulation.",
   "I co-founded PVelion, which built a self-cleaning solar panel that sheds dust through vibration. I also used to teach piano in Dresden.",
 ]
 
@@ -24,12 +24,12 @@ export type Entry = {
 
 export const work: Entry[] = [
   {
-    title: 'Soft arm, digital twin',
+    title: 'Soft robot learning',
     role: 'Undergraduate Researcher',
     org: 'MIT CSAIL, Distributed Robotics Lab (Prof. Daniela Rus)',
     dates: '2026 – now',
     blurb:
-      'A sensorized digital twin of a tendon-driven soft robot arm in SoRoMoX, a differentiable, GPU-parallel Cosserat-rod simulator, validated against material tests and trajectories of the real arm. Deep reinforcement learning policies use pneumatic tactile signals to grasp unknown objects and reach through clutter with whole-arm contact.',
+      'Reinforcement learning for soft robots, exploring how they can learn to exploit their inherent flexibility for tasks that are challenging for conventional rigid robots.',
   },
   {
     title: 'Legged locomotion',
